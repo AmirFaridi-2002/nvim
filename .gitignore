@@ -1,0 +1,12 @@
+# Neovim cache / state (often outside this repo, but safe to ignore if present)
+/.lazy/
+/lazy-lock.json.backup
+/log
+/spell/*.spl
+/spell/*.sug
+
+# OS / editor junk
+.DS_Store
+*.swp
+*.swo
+*~
