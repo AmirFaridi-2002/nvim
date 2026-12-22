@@ -1,7 +1,26 @@
 # 💤 LazyVim
 
-A starter template for [LazyVim](https://github.com/LazyVim/LazyVim).
-Refer to the [documentation](https://lazyvim.github.io/installation) to get started.
+A Python-first Neovim configuration built on [LazyVim](https://github.com/LazyVim/LazyVim),
+with Lean, Go, C/C++, assembly, Git review, Markdown previews, and agent terminals.
+
+## Configuration layout
+
+- `init.lua`: bootstrap and clipboard integration.
+- `lua/config/`: LazyVim setup, shortcuts, theme, and shared workflow helpers.
+- `lua/plugins/`: active plugin and language overrides only.
+- `colors/omh.lua` and `DESIGN.md`: colorscheme entrypoint and palette reference.
+- `docs/`: detailed [Python](docs/python.md), [Git](docs/git.md), and
+  [Markdown](docs/markdown.md) guides.
+- `tests/`: executable editor/configuration regressions, not disposable examples.
+- `lazyvim.json`: enabled LazyVim extras; `lazy-lock.json`: pinned plugin revisions.
+
+Coq/Rocq integration is intentionally not configured. LazyVim's default options
+and autocmds still load without empty user `options.lua` / `autocmds.lua` files;
+add those optional files only when custom behavior is needed. Starter example
+specs and unused neodev/neoconf configuration are omitted.
+
+Check startup with `nvim -n --headless -i NONE '+luafile tests/startup.lua'`.
+Workflow-specific checks and prerequisites are documented in the guides below.
 
 ## Theme
 
@@ -23,6 +42,38 @@ Use `:colorscheme tokyonight-moon` for a temporary comparison with the old theme
 the next restart returns to `omh`.
 
 Theme checks: `nvim --headless -i NONE '+luafile tests/theme.lua'`.
+
+## Markdown preview
+
+Open a `.md` file to render headings, tables, lists, and code blocks inside
+Neovim automatically. `Space u m` toggles inline rendering; `Space c p` in a
+Markdown buffer opens/stops a live browser preview with math support. Browser
+preview stays on localhost and starts only when requested. No new Markdown
+lint warnings, language servers, or formatter changes are introduced.
+
+Restart Neovim after updating the config. See [the Markdown guide](docs/markdown.md)
+for commands, installation/rebuild notes, safety boundaries, and smoke checks.
+
+## Git review
+
+Diffview provides a changed-file panel and labelled side-by-side diffs in a
+dedicated tab, with the existing OMH colors. Open a file in the repository:
+
+| Shortcut (Normal mode) | Action |
+| --- | --- |
+| `Space g d` | Review working-tree changes, including staged/untracked files |
+| `Space g D` | Pick a base branch; review its merge-base against current HEAD |
+| `Space g C` | Pick and review one commit, without checking it out |
+| `Space g H` | Browse repository history with diffs |
+| `Space g F` | Browse the current file's history with diffs |
+| `Space g Q` or `q` inside Diffview | Close review and return to editing |
+
+Use Tab / Shift-Tab for files, `]c` / `[c` for hunks, `Space e` for the file
+panel, and `g?` for review help. LazyGit (`Space g g`), Gitsigns, and existing
+status/log shortcuts remain available. No remote named `origin` is required;
+opening a review does not check out a revision or stage/discard files.
+See [the Git review guide](docs/git.md) for branch semantics, staging cautions,
+explicit revision commands, and verification.
 
 ## Python
 
@@ -46,7 +97,7 @@ are pinned in `lazy-lock.json`.
 
 ### Requirements and usage
 
-- Neovim 0.12 is recommended (tested with 0.12.7).
+- Currently tested with Neovim 0.13.0; earlier verified with 0.12.7.
 - Install Lean 4 through [elan](https://github.com/leanprover/elan), with `lean`
   and `lake` available on Neovim's `PATH` (normally via `~/.elan/bin`). Both are
   already installed on this machine; tested with Lean 4.35.0.
